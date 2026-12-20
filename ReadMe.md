@@ -18,7 +18,7 @@ A quantitative portfolio construction and market-risk framework in Python evalua
    * Evaluates tail risk for the Ledoit–Wolf GMV portfolio across three regimes:
      * **Parametric Gaussian**
      * **Historical Simulation**
-     * **100,000-Path Cholesky Student-$t$ Monte Carlo** 
+     * **100,000-Path Cholesky Student-$t$ Monte Carlo**  (preserving exact covariance via $LL^T = \frac{\nu - 2}{\nu}\hat{\Sigma}_{\text{LW}}$ while capturing fat tails and joint drawdowns).
 
 ---
 
