@@ -35,10 +35,18 @@ A quantitative portfolio construction and market-risk framework in Python evalua
 *Run `python portfolio_tail_risk.py` and paste the two printed Markdown tables below.*
 
 ### Walk-Forward Out-of-Sample Performance (Net of 10 bps TC)
-*(Paste terminal output here)*
+*| Strategy           | Ann. Return   | Ann. Vol   |   Sharpe |   Sortino | Max Drawdown   | Ann. Turnover   |
+|--------------------|---------------|------------|----------|-----------|----------------|-----------------|
+| Equal Weight (1/N) | 18.38%        | 16.03%     |     1.15 |      1.43 | -35.84%        | 0.53x           |
+| Sample GMV         | 18.21%        | 14.47%     |     1.26 |      1.65 | -26.88%        | 2.26x           |
+| Ledoit-Wolf GMV    | 17.88%        | 14.45%     |     1.24 |      1.6  | -27.76%        | 2.00x           |*
 
 ### 1-Day 99% Tail-Risk Estimates (Ledoit–Wolf GMV Portfolio)
-*(Paste terminal output here)*
+*| Model                           | 1-Day 99% VaR   | 1-Day 99% CVaR   | Notes         |
+|---------------------------------|-----------------|------------------|---------------|
+| Parametric Gaussian             | 2.04%           | 2.34%            | Closed-form   |
+| Historical Simulation           | 2.08%           | 3.44%            | Empirical     |
+| Cholesky Student-t MC (nu=2.50) | 2.12%           | 3.61%            | 100,000 paths |*
 
 ---
 
