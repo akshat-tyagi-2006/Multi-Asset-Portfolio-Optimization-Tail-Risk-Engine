@@ -8,7 +8,7 @@ A quantitative portfolio construction and market-risk framework in Python evalua
 
 1. **Covariance Regularization (Ledoit–Wolf Shrinkage)**
    * Sample covariance matrices ($\hat{\Sigma}$) suffer from finite-sample eigenvalue dispersion, inflating the condition number $\kappa(\hat{\Sigma}) = \lambda_{\max}/\lambda_{\min}$ and destabilizing portfolio weights upon inversion.
-   * Applies Ledoit–Wolf linear shrinkage $\hat{\Sigma}_{\text{LW}} = (1 - \delta)\hat{\Sigma} + \delta\mu I_N$ to compress extreme eigenvalues toward the grand mean $\mu = \frac{1}{N}\operatorname{tr}(\hat{\Sigma})$ while preserving cross-asset correlation structure.
+   * Applies Ledoit–Wolf linear shrinkage $\hat{\Sigma}_{\text{LW}} = (1 - \delta)\hat{\Sigma} + \delta\mu I_N$ to compress extreme eigenvalues toward the grand mean  while preserving cross-asset correlation structure.
 
 2. **Walk-Forward Out-of-Sample Backtest**
    * Compares **Equal-Weight ($1/N$)**, **Sample Covariance GMV**, and **Ledoit–Wolf GMV** (long-only, $w_i \ge 0$, $\mathbf{1}^T w = 1$, solved via SLSQP).
