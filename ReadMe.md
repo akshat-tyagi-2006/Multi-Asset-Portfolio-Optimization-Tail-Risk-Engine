@@ -19,7 +19,23 @@ A quantitative portfolio construction and market-risk framework in Python evalua
      * **Parametric Gaussian**
      * **Historical Simulation**
      * **100,000-Path Cholesky Student-$t$ Monte Carlo**  (preserving exact covariance via $LL^T = \frac{\nu - 2}{\nu}\hat{\Sigma}_{\text{LW}}$ while capturing fat tails and joint drawdowns).
+## Empirical Results
 
+### Walk-Forward Out-of-Sample Performance (Net of 10 bps TC)
+
+| Strategy | Ann. Return | Ann. Vol | Sharpe | Sortino | Max Drawdown | Ann. Turnover |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Equal Weight (1/N) | 18.38% | 16.03% | 1.15 | 1.43 | -35.84% | 0.53x |
+| Sample GMV | 18.21% | 14.47% | 1.26 | 1.65 | -26.88% | 2.26x |
+| Ledoit-Wolf GMV | 17.88% | 14.45% | 1.24 | 1.60 | -27.76% | 2.00x |
+
+### 1-Day 99% Tail-Risk Estimates (Ledoit–Wolf GMV Portfolio)
+
+| Model | 1-Day 99% VaR | 1-Day 99% CVaR | Notes |
+| :--- | :---: | :---: | :--- |
+| Parametric Gaussian | 2.04% | 2.34% | Closed-form |
+| Historical Simulation | 2.08% | 3.44% | Empirical |
+| Cholesky Student-t MC ($\nu=2.50$) | 2.12% | 3.61% | 100,000 paths |
 ---
 
 ## Diagnostic Visualizations
@@ -30,25 +46,6 @@ A quantitative portfolio construction and market-risk framework in Python evalua
 
 ---
 
-## Empirical Results
-
-*Run `python portfolio_tail_risk.py` and paste the two printed Markdown tables below.*
-
-### Walk-Forward Out-of-Sample Performance (Net of 10 bps TC)
-*| Strategy           | Ann. Return   | Ann. Vol   |   Sharpe |   Sortino | Max Drawdown   | Ann. Turnover   |
-|--------------------|---------------|------------|----------|-----------|----------------|-----------------|
-| Equal Weight (1/N) | 18.38%        | 16.03%     |     1.15 |      1.43 | -35.84%        | 0.53x           |
-| Sample GMV         | 18.21%        | 14.47%     |     1.26 |      1.65 | -26.88%        | 2.26x           |
-| Ledoit-Wolf GMV    | 17.88%        | 14.45%     |     1.24 |      1.6  | -27.76%        | 2.00x           |*
-
-### 1-Day 99% Tail-Risk Estimates (Ledoit–Wolf GMV Portfolio)
-*| Model                           | 1-Day 99% VaR   | 1-Day 99% CVaR   | Notes         |
-|---------------------------------|-----------------|------------------|---------------|
-| Parametric Gaussian             | 2.04%           | 2.34%            | Closed-form   |
-| Historical Simulation           | 2.08%           | 3.44%            | Empirical     |
-| Cholesky Student-t MC (nu=2.50) | 2.12%           | 3.61%            | 100,000 paths |*
-
----
 
 ## Repository Structure
 
